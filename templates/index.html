@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="/static/styles.css" rel="stylesheet">
+        <title>Todo List</title>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Todo List</h1>
+        </div>
+        <div class="container">
+            <div class="section">
+
+                <h2>Add a New Task</h2>
+                 <form action="/" method="post">
+                    <input type = "text"  autofocus autcomplete = "off" name = "task" placeholder = "task description" required />
+                    <input type = "date" autcomplete = "off" name = "due_date" placeholder = "Due Date" />
+                    <button type="submit">Add Task</button>
+                 </form>
+            </div>
+
+            <div class="section">
+
+                <h2>Your Tasks</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                          {% for task in rows %}
+                          <tr>
+                            <td class="{% if task.completed %}completed-task{% endif %}">
+                                {{ task.task}}
+                            </td>
+                            <td>
+                                {% if task.due_date %}
+                                   <span class="due-date">
+                                    {{ task.due_date }}
+                                    {# Simple overdue check #}
+                                    {# You can add logic in Flask to add an 'overdue' flag #}
+                                   </span>
+                                {% else %}
+                                    <span class="due-date">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="task-action">
+                                {% if not task.completed %}
+                                    <a href="/complete/{{ task.id }}" class="complete"> Complete</a>
+                                {% endif %}
+                                <a href="/delete/{{ task.id }}" class="delete" onclick="return confirm('Delete this task?')">Delete</a>
+                            </td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                </table>
+                {% if rows|length == 0 %}
+                    <p> No task yet. Add one above!</p>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>
